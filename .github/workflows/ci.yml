@@ -1,0 +1,15 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ltz-2core
+    steps:
+      - uses: actions/checkout@v5
+      - run: nproc && cat README.md
+  after:
+    needs: build
+    runs-on: ltz-1core
+    steps:
+      - run: echo "the second one"

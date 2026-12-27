@@ -1,0 +1,8 @@
+name: Other
+on: pull_request
+permissions: {}
+jobs:
+  other:
+    runs-on: ltz-1core
+    steps:
+      - run: echo "another workflow"
